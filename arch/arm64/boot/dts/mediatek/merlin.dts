@@ -1973,6 +1973,32 @@
 	};
 };
 
+
+&spi3 {
+    status = "okay";
+    smart_pa: cs35l41@0 {
+        compatible = "cirrus,cs35l41";
+        reg = <0>;
+        spi-max-frequency = <4000000>;
+        reset-gpio = <&pio 79 0>;
+        /* Interrupts handled by cust.dtsi to avoid conflict */
+        cirrus,boost-peak-milliamp = <4500>;
+        cirrus,boost-ind-nanohenry = <1000>;
+        cirrus,boost-cap-microfarad = <15>;
+        cirrus,gpio-config2 {
+            cirrus,gpio-src-select = <0x4>;
+            cirrus,gpio-output-enable;
+        };
+    };
+};
+
+&sound {
+    status = "okay";
+    mediatek,speaker-codec {
+        sound-dai = <&smart_pa>;
+    };
+};
+
 #include "mediatek/merlin/cust.dtsi"
 
 #include "mediatek/cust_mt6768_camera.dtsi"
