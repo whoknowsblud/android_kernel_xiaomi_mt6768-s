@@ -678,12 +678,10 @@
     status = "okay";
     smart_pa:cs35l41@0 {
 	       compatible = "cirrus,cs35l41";
+           status = "disabled";
 		spi-max-frequency = <4000000>;
 		reg = <0>;
 		reset-gpio = <&pio 79 0>;
-		interrupt-parent = <&pio>;
-		interrupts = <80 8>;
-		irq-gpio = <&pio 80 0>;
 		cirrus,boost-peak-milliamp = <4500>;
 		cirrus,boost-ind-nanohenry = <1000>;
 		cirrus,boost-cap-microfarad = <15>;
