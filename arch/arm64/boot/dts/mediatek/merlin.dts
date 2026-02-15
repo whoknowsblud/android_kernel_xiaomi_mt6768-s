@@ -1973,14 +1973,7 @@
 			sound-dai = <&speaker_amp>;
 		};
 	};
-&speaker_amp {
-	status = "okay";
 };
-
-&sound {
-	status = "okay";
-};
-
 
 #include "mediatek/merlin/cust.dtsi"
 
