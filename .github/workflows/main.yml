@@ -1,0 +1,17 @@
+name: create-rewind-branch
+
+on:
+  workflow_dispatch:
+
+jobs:
+  rewind:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create branch from commit
+        run: |
+          git branch lineage-20-rewind-merlinx ba12793d637643fd7249a9034b7978ed24774ab4
+          git push origin lineage-20-rewind-merlinx
